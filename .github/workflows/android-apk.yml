@@ -1,3 +1,4 @@
+
 name: Build Mumbai Streets APK
 
 on:
@@ -20,10 +21,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Android
-        uses: android-actions/setup-android@v3
-
-      - name: Accept SDK Licenses
-        run: yes | sdkmanager --licenses
+        uses: android-actions/setup-android@v4
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -31,13 +29,16 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Project
-        run: unzip -q Mumbai_Streets_Android_Project.zip
+        run: unzip -o -q Mumbai_Streets_Android_Project.zip
+
+      - name: Show Project Files
+        run: find . -maxdepth 3 -type f | sort
 
       - name: Build APK
-        run: gradle -p MumbaiStreetsAndroid assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Mumbai-Streets-APK
-          path: MumbaiStreetsAndroid/app/build/outputs/apk/debug/app-debug.apk
+          path: '**/build/outputs/apk/debug/*.apk'
