@@ -35,7 +35,7 @@ jobs:
         run: find . -maxdepth 3 -type f | sort
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p MumbaiStreetsAndroid assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
